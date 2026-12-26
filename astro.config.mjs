@@ -7,4 +7,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  site: "https://Jaydev-1510.github.io",
+  base: "/karbonly",
 });
