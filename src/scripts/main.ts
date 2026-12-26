@@ -1,0 +1,41 @@
+import { calculate } from "./calculate";
+import { tips } from "../data/tips";
+
+const form = document.getElementById("calculator") as HTMLFormElement;
+const $ = (id: string) => document.getElementById(id)!;
+
+function getValues() {
+  const data = new FormData(form);
+  const values: Record<string, number> = {};
+  for (const [key, value] of data.entries()) {
+    values[key] = Number(value);
+  }
+  return values;
+}
+// console.log(getValues());
+export function update() {
+  const result = calculate(getValues());
+
+  $("tonnes").textContent = result.tonnes.toFixed(1);
+  $("trees").textContent = String(result.trees);
+  $("biggest").textContent = result.biggest;
+
+  $("breakdown").innerHTML = Object.entries(result.breakdown)
+    .map(([name, kg]) => `<li>${name}: ${(kg / 1000).toFixed(2)} t</li>`)
+    .join("");
+  // console.log(result);
+
+  form
+    .querySelectorAll<HTMLInputElement>('input[type="range"]')
+    .forEach((input) => {
+      const out = form.querySelector<HTMLOutputElement>(
+        `output[data-for="${input.name}"]`,
+      );
+      if (out) {
+        out.textContent =
+          input.value + (input.dataset.unit ? ` ${input.dataset.unit}` : "");
+      }
+    });
+
+  $("tip").textContent = tips[result.biggest];
+}

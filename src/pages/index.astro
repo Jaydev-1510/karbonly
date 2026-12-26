@@ -14,3 +14,11 @@ import Explanation from "../components/explanation.astro";
     <History />
     <Explanation />
 </Layout>
+<script>
+    import { update } from "../scripts/main";
+
+    const form = document.getElementById("calculator") as HTMLFormElement;
+
+    form.addEventListener("input", update);
+    update();
+</script>
