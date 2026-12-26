@@ -1,50 +1,72 @@
 ---
 import { fields } from "../data/fields";
+
+const categories = Object.entries(fields);
+const withUnit = (value: number, unit?: string) =>
+    unit ? `${value} ${unit}` : `${value}`;
 ---
 
-<section class="">
-    <form id="calculator" class="flex flex-col gap-10">
-        {Object.entries(fields).map(([category, list]) => (
-            <fieldset class="flex flex-col">
-                <legend class="">{category}</legend>
-                {list.map((field) => (
-                    <label class="flex flex-col gap-1">
-                        <span class="flex justify-between">
-                            {field.label}
-                            {field.type === "range" && (
-                                <output data-for={field.key}>
-                                    {field.default}
-                                    {field.unit ? ` ${field.unit}` : ""}
-                                </output>
-                            )}
-                        </span>
+<section id="calculator-section" class="mx-auto w-full max-w-3xl px-6 py-16">
+    <form id="calculator" class="grid gap-6 sm:grid-cols-2">
+        {categories.map(([category, list]) => (
+            <fieldset class="flex flex-col gap-5 rounded-3xl border-2 border-accent/40 p-6">
+                <legend class="px-2 text-2xl font-semibold capitalize text-accent text-center w-max">
+                    {category}
+                </legend>
 
-                        {field.type === "range" ? (
-                            <input
-                                type="range"
-                                name={field.key}
-                                min={field.min}
-                                max={field.max}
-                                step={field.step}
-                                value={field.default}
-                                data-unit={field.unit ?? ""}
-                            />
-                        ) : (
-                            <select name={field.key} class="bg-zinc-800">
-                                {field.options.map((option) => (
-                                    <option
-                                        value={option.value}
-                                        selected={
-                                            option.value === field.default
-                                        }
+                {list.map((field) => {
+                    const id = `field-${field.key}`;
+                    return (
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-baseline justify-between gap-4">
+                                <label for={id} class="text-md text-zinc-300">
+                                    {field.label}
+                                </label>
+                                {field.type === "range" && (
+                                    <output
+                                        for={id}
+                                        data-for={field.key}
+                                        class="whitespace-nowrap text-sm tabular-nums text-accent"
                                     >
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </select>
-                        )}
-                    </label>
-                ))}
+                                        {withUnit(field.default, field.unit)}
+                                    </output>
+                                )}
+                            </div>
+
+                            {field.type === "range" ? (
+                                <input
+                                    id={id}
+                                    type="range"
+                                    name={field.key}
+                                    min={field.min}
+                                    max={field.max}
+                                    step={field.step}
+                                    value={field.default}
+                                    data-unit={field.unit ?? ""}
+                                    class="w-full accent-accent"
+                                />
+                            ) : (
+                                <select
+                                    id={id}
+                                    name={field.key}
+                                    class="rounded-full border border-accent40 bg-zinc-900 px-4 py-2 text-zinc-100
+                                           focus:border-accent focus:outline-none"
+                                >
+                                    {field.options.map((option) => (
+                                        <option
+                                            value={option.value}
+                                            selected={
+                                                option.value === field.default
+                                            }
+                                        >
+                                            {option.label}
+                                        </option>
+                                    ))}
+                                </select>
+                            )}
+                        </div>
+                    );
+                })}
             </fieldset>
         ))}
     </form>
