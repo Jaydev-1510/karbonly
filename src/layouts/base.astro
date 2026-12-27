@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Font from "astro/components/Font.astro";
 ---
 
 <html lang="en">
@@ -9,6 +10,8 @@ import "../styles/global.css";
         <link rel="icon" href="karbonly/favicon.ico" />
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
+        <Font cssVariable="--font-josefin-sans" />
+        <Font cssVariable="--font-quicksand" />
         <title>Karbonly</title>
     </head>
     <body class="bg-black text-emerald-100">

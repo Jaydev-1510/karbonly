@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
     --color-accent: #75ca83;
+    --font-display: var(--font-josefin-sans), sans-serif;
+    --font-sans: var(--font-quicksand), system-ui, sans-serif;
 }
 
 html {
