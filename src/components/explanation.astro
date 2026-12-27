@@ -1,0 +1,55 @@
+---
+const steps = [
+    {
+        title: "Tell us your year",
+        text: "Move the sliders for your home, travel, food and clothes related data.",
+    },
+    {
+        title: "We multiply",
+        text: "Each activity is multiplied by an emission factor, for example 0.71 kg of <span class='text-emerald-100'>CO<sub>2</sub></span> for every unit of electricity.",
+    },
+    {
+        title: "You see the total",
+        text: "Everything is added up into tonnes of <span class='text-emerald-100'>CO<sub>2</sub></span> a year, and the biggest source gets highlighted.",
+    },
+];
+---
+
+<section id="explanation" class="mx-auto w-full max-w-4xl px-6 py-20">
+    <div class="mx-auto max-w-xl text-center">
+        <h2 class="font-display text-4xl font-light text-accent">
+            What is a <span class="text-emerald-100">carbon</span> footprint?
+        </h2>
+        <p class="mt-4 text-emerald-100">
+            It's the amount of CO<sub>2</sub> released by the things you do in a
+            year, like using electricity, travelling, eating and buying clothes.
+            The lower it is, the lighter your impact on the air.
+        </p>
+    </div>
+
+    <ol class="mt-12 grid gap-6 sm:grid-cols-3">
+        {steps.map((step, i) => (
+            <li
+                class="group rounded-3xl border-2 border-secondary
+            hover:border-accent transition p-6"
+            >
+                <span class="flex h-9 sm:w-full w-9 items-center justify-center rounded-2xl text-lg text-[#050505] bg-accent group-hover:shadow-[0_0_15px_rgba(117,202,131,0.4),0_0_35px_rgba(117,202,131,0.8)] transition-all">
+                    {i + 1}
+                </span>
+                <h3 class="mt-4 text-lg font-light text-emerald-100 text-center">
+                    {step.title}
+                </h3>
+                <p
+                    class="mt-2 text-md text-zinc-400 text-center"
+                    set:html={step.text}
+                />
+            </li>
+        ))}
+    </ol>
+
+    <p class="mt-10 text-center text-md text-zinc-400">
+        Karbonly gives a rough estimate. Real footprints depend on details a
+        simple calculator can't see, so use it to spot your biggest sources and
+        compare choices, not as an exact measurement.
+    </p>
+</section>
