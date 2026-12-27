@@ -20,8 +20,22 @@ export function update() {
   $("trees").textContent = String(result.trees);
   $("biggest").textContent = result.biggest;
 
+  const total = result.totalKg;
+
   $("breakdown").innerHTML = Object.entries(result.breakdown)
-    .map(([name, kg]) => `<li>${name}: ${(kg / 1000).toFixed(2)} t</li>`)
+    .map(
+      ([name, kg]: [string, number]) => `
+      <li>
+        <div class="flex justify-between text-sm">
+          <span class="capitalize text-emerald-100">${name}</span>
+          <span class="tabular-nums text-accent">${(kg / 1000).toFixed(2)} t</span>
+        </div>
+        <div class="mt-1 h-2 rounded-full border border-[#294032]">
+          <div class="h-full rounded-full bg-accent transition-all duration-500"
+               style="width: ${(kg / total) * 100}%"></div>
+        </div>
+      </li>`,
+    )
     .join("");
   // console.log(result);
 
