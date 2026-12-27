@@ -2,6 +2,7 @@
 
 @theme inline {
     --color-accent: #75ca83;
+    --color-secondary: #294032;
     --font-display: var(--font-josefin-sans), sans-serif;
     --font-sans: var(--font-quicksand), system-ui, sans-serif;
 }

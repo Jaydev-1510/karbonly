@@ -1,0 +1,37 @@
+---
+import Karbonly from "../assets/images/karbonly.svg";
+import Leaf from "../assets/images/leaf.svg";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-secondary px-6 py-10 text-center text-sm text-zinc-400">
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-4">
+        <div class="flex">
+            <Leaf class="size-18 text-accent" />
+            <Karbonly class="w-45 h-auto" />
+        </div>
+
+        <p class="max-w-md text-md">
+            These numbers are rounded estimates, so treat them as a ballpark.
+            Emission factors change as the electricity grid gets cleaner.
+        </p>
+
+        <nav class="flex gap-4 text-md">
+            <a
+                href="https://github.com/Jaydev-1510/karbonly/blob/main/calculations.md"
+                class="underline-offset-4 transition hover:text-accent hover:underline"
+            >
+                How it's calculated
+            </a>
+            |
+            <a
+                href="https://github.com/Jaydev-1510/karbonly"
+                class="underline-offset-4 transition hover:text-accent hover:underline"
+            >
+                Source code
+            </a>
+        </nav>
+
+        <p class="text-sm text-accent/70">&copy; {year} Karbonly</p>
+    </div>
+</footer>
