@@ -18,6 +18,7 @@ export function update() {
 
   $("tonnes").textContent = result.tonnes.toFixed(1);
   $("trees").textContent = String(result.trees);
+  $("trees").title = "\u{1F333}".repeat(result.trees);
   $("biggest").textContent = result.biggest;
 
   const total = result.totalKg;
@@ -35,7 +36,7 @@ export function update() {
                style="width: ${(kg / total) * 100}%"></div>
         </div>
       </li>`,
-    )
+      )
     .join("");
   // console.log(result);
 
