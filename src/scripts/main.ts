@@ -3,6 +3,7 @@ import { tips } from "@/data/tips";
 
 const form = document.getElementById("calculator") as HTMLFormElement;
 const $ = (id: string) => document.getElementById(id)!;
+const STORAGE_KEY = "karbonly";
 
 function getValues() {
   const data = new FormData(form);
@@ -13,6 +14,28 @@ function getValues() {
   return values;
 }
 // console.log(getValues());
+
+export function saveValues() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getValues()));
+  } catch {}
+}
+
+export function restoreValues() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+    for (const [key, value] of Object.entries(saved)) {
+      const element = form.elements.namedItem(key);
+      if (
+        element instanceof HTMLInputElement ||
+        element instanceof HTMLSelectElement
+      ) {
+        element.value = String(value);
+      }
+    }
+  } catch {}
+}
+
 export function update() {
   const result = calculate(getValues());
 
@@ -36,7 +59,7 @@ export function update() {
                style="width: ${(kg / total) * 100}%"></div>
         </div>
       </li>`,
-      )
+    )
     .join("");
   // console.log(result);
 

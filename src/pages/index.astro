@@ -13,10 +13,15 @@ import Explanation from "@/components/explanation.astro";
     <Explanation />
 </Layout>
 <script>
-    import { update } from "@/scripts/main";
+    import { update, saveValues, restoreValues } from "@/scripts/main";
 
     const form = document.getElementById("calculator") as HTMLFormElement;
 
-    form.addEventListener("input", update);
+    form.addEventListener("input", () => {
+        update();
+        saveValues();
+    });
+
+    restoreValues();
     update();
 </script>
