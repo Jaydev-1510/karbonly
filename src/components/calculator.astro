@@ -1,16 +1,20 @@
 ---
 import { fields } from "../data/fields";
+import Result from "../components/result.astro";
 
 const categories = Object.entries(fields);
 const withUnit = (value: number, unit?: string) =>
     unit ? `${value} ${unit}` : `${value}`;
 ---
 
-<section id="calculator-section" class="mx-auto w-full max-w-3xl px-6 py-16">
-    <form id="calculator" class="grid gap-6 sm:grid-cols-2">
+<section
+    id="calculator-section"
+    class="mx-auto w-full min-h-dvh max-w-9/10 px-6 py-16 flex justify-between items-center gap-10"
+>
+    <form id="calculator" class="min-w-3xl grid gap-6 sm:grid-cols-2">
         {categories.map(([category, list]) => (
             <fieldset class="flex flex-col gap-5 rounded-3xl border-2 border-accent/40 p-6">
-                <legend class="px-2 text-2xl font-semibold capitalize text-accent text-center w-max">
+                <legend class="px-2 text-3xl font-semibold font-display capitalize text-accent text-center w-max">
                     {category}
                 </legend>
 
@@ -70,4 +74,5 @@ const withUnit = (value: number, unit?: string) =>
             </fieldset>
         ))}
     </form>
+    <Result />
 </section>

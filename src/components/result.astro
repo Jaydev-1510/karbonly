@@ -1,16 +1,40 @@
 ---
 ---
 
-<div id="results">
-    <h2>
-        <span id="tonnes">0</span> tonnes of CO₂ a year
-    </h2>
-    <p>
-        About <span id="trees">0</span> trees would need a year to absorb that.
-    </p>
-    <ul id="breakdown"></ul>
-    <p>
-        Biggest source: <strong id="biggest"></strong>
-    </p>
-    <p id="tip"></p>
-</div>
+<section class="mx-auto w-full max-w-xl px-6">
+    <div
+        id="results"
+        aria-live="polite"
+        class="rounded-3xl border-2 border-accent px-8 pb-10 pt-14 text-center"
+    >
+        <h2 class="flex flex-col items-center gap-2 font-light">
+            <span
+                id="tonnes"
+                class="text-7xl leading-none text-accborder-accent tabular-nums font-serif"
+            >
+                0
+            </span>
+            <span class="text-lg text-zinc-400">tonnes of CO<sub>2</sub> a year</span>
+        </h2>
+
+        <p class="mx-auto mt-4 max-w-xs text-md text-zinc-400">
+            About{" "}
+            <span id="trees" class="text-zinc-100">
+                0
+            </span>{" "}
+            trees would need a year to absorb that.
+        </p>
+
+            <ul id="breakdown" class="mt-10 flex flex-col gap-4 text-center"></ul>
+
+        <p class="mt-10 text-sm text-zinc-400">
+            Biggest source
+            <strong
+                id="biggest"
+                class="ml-1 rounded-full border border-accent px-3 py-1 font-normal capitalize text-accborder-accent"
+            ></strong>
+        </p>
+
+        <p id="tip" class="mx-auto mt-4 max-w-sm text-zinc-300"></p>
+    </div>
+</section>
