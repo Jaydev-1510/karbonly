@@ -1,4 +1,4 @@
-import type { Category } from "../scripts/calculate";
+import type { Category } from "@/scripts/calculate";
 
 export const tips: Record<Category, string> = {
   home: "Switch off the AC or geyser sooner, and swap to LED bulbs and 5-star appliances.",

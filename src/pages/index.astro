@@ -1,9 +1,9 @@
 ---
-import Layout from "../layouts/base.astro";
-import Hero from "../components/hero.astro";
-import Calculator from "../components/calculator.astro";
-import History from "../components/history.astro";
-import Explanation from "../components/explanation.astro";
+import Layout from "@/layouts/base.astro";
+import Hero from "@/components/hero.astro";
+import Calculator from "@/components/calculator.astro";
+import History from "@/components/history.astro";
+import Explanation from "@/components/explanation.astro";
 ---
 
 <Layout>
@@ -13,7 +13,7 @@ import Explanation from "../components/explanation.astro";
     <Explanation />
 </Layout>
 <script>
-    import { update } from "../scripts/main";
+    import { update } from "@/scripts/main";
 
     const form = document.getElementById("calculator") as HTMLFormElement;
 

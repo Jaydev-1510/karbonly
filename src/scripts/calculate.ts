@@ -1,4 +1,4 @@
-import { factors } from "../data/factors";
+import { factors } from "@/data/factors";
 
 export type Inputs = Record<string, number>;
 export type Category = "home" | "travel" | "food" | "clothes";

@@ -1,5 +1,5 @@
 import { calculate } from "./calculate";
-import { tips } from "../data/tips";
+import { tips } from "@/data/tips";
 
 const form = document.getElementById("calculator") as HTMLFormElement;
 const $ = (id: string) => document.getElementById(id)!;
