@@ -30,7 +30,7 @@ export function update() {
           <span class="capitalize text-emerald-100">${name}</span>
           <span class="tabular-nums text-accent">${(kg / 1000).toFixed(2)} t</span>
         </div>
-        <div class="mt-1 h-2 rounded-full border border-[#294032]">
+        <div class="mt-1 h-2 rounded-full border border-secondary">
           <div class="h-full rounded-full bg-accent transition-all duration-500"
                style="width: ${(kg / total) * 100}%"></div>
         </div>
