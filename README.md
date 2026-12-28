@@ -73,3 +73,7 @@ The astro config has a base /karbonly for the gh pages deployment. so keep that 
 # License
 
 This project is licensed under [MIT License](./LICENSE)
+
+# Zine cover
+
+![Zine](./assets/zine.png)
