@@ -1,43 +1,52 @@
-# Astro Starter Kit: Minimal
+<div align="center">
+  <img src="./src/assets/images/karbonly.svg" />
+  <br/>
+  <h1> Calculate how much carbon footprint you have. <h1/>
+  <br/>
+<div/>
 
-```sh
-bun create astro@latest -- --template minimal
+# What is this?
+It is a carbon footprint calculator. You tell about your home, energy, travel, food and clothes data in a year and karbonly will tell:
+- your CO2 footprint in tonnes per year
+- how much trees would need to absorb that
+- breakdown of footprint into categories and
+- the biggest contributor for the footprint.
+
+All calculated on your machine. No backed innvolved
+
+# How does it calculate
+Every field you enter is multiplied a by a factor e.g. 0.71 kg for each unit of electricity. then all the categories are added and divided by 1000 to get value in tonnes.
+
+All the formulas and the factors with examples are mentioned in [Calculation.md](./calculations.md)
+
+NOTE: These are estimated values so the result is a rough estimate and not a perfect exact measurement.
+
+# Local development
+This project uses Bun.
+
+```
+1. Clone the repo
+2. Install the dependencies
+3. bun run dev! # site live at localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+# Structure of the project
+```
+src/
+ - assets/images # for image assets
+ - components    # Astro components
+ - data          # TS object regarding the fields
+ - layouts       # layout templates
+ - pages         # the main site pages
+ - scripts       # external ts modules
+ - styles        # css files
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Factors
+All the factors are present in the [`./src/data/factors.ts`](./src/data/factors.ts) which the entire site depends on.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deployment
+The astro config has a base /karbonly for the gh pages deployment. so keep that in mind
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+# License
+This project is licensed under [MIT License](./LICENSE)
