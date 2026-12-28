@@ -9,12 +9,15 @@ const withUnit = (value: number, unit?: string) =>
 
 <section
     id="calculator-section"
-    class="mx-auto w-full min-h-dvh max-w-9/10 px-6 py-16 flex justify-between items-center gap-10"
+    class="mx-auto w-full min-h-dvh max-w-9/10 px-4 py-10 sm:px-6 sm:py-16 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-8 lg:gap-10"
 >
-    <form id="calculator" class="min-w-3xl grid gap-6 sm:grid-cols-2">
+    <form
+        id="calculator"
+        class="w-full min-w-0 lg:min-w-3xl grid gap-4 sm:gap-6 sm:grid-cols-2"
+    >
         {categories.map(([category, list]) => (
-            <fieldset class="flex flex-col gap-5 rounded-3xl border-2 border-secondary p-6">
-                <legend class="px-2 text-3xl font-semibold font-display capitalize text-accent text-center w-max">
+            <fieldset class="min-w-0 flex flex-col gap-5 rounded-3xl border-2 border-secondary p-4 sm:p-6">
+                <legend class="px-2 text-2xl sm:text-3xl font-semibold font-display capitalize text-accent text-center w-max">
                     {category}
                 </legend>
 
@@ -23,7 +26,7 @@ const withUnit = (value: number, unit?: string) =>
                     return (
                         <div class="flex flex-col gap-1">
                             <div class="flex items-baseline justify-between gap-4">
-                                <label for={id} class="text-md">
+                                <label for={id} class="text-base">
                                     {field.label}
                                 </label>
                                 {field.type === "range" && (
@@ -47,13 +50,13 @@ const withUnit = (value: number, unit?: string) =>
                                     step={field.step}
                                     value={field.default}
                                     data-unit={field.unit ?? ""}
-                                    class="w-full accent-accent"
+                                    class="w-full py-2 accent-accent"
                                 />
                             ) : (
                                 <select
                                     id={id}
                                     name={field.key}
-                                    class="rounded-full border border-accent40 bg-zinc-900 px-4 py-2
+                                    class="w-full rounded-full border border-accent40 bg-zinc-900 px-4 py-3 text-base
                                            focus:border-accent focus:outline-none"
                                 >
                                     {field.options.map((option) => (
